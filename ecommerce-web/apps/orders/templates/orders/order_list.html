@@ -1,0 +1,53 @@
+{% extends 'base.html' %}Mis Órdenes - Ecommerce Django{% block content %}
+<div class="row">
+  <div class="col-12">
+    <h1 class="mb-4">Mis Órdenes</h1>
+  </div>
+</div>
+
+{% if orders %}
+<div class="table-responsive">
+  <table class="table table-hover">
+    <thead>
+      <tr>
+        <th>Número de Orden</th>
+        <th>Fecha</th>
+        <th>Estado</th>
+        <th>Total</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for order in orders %}
+      <tr>
+        <td><strong>#{{ order.order_number }}</strong></td>
+        <td>{{ order.created_at|date:"d/m/Y H:i" }}</td>
+        <td>
+          <span
+            class="badge bg-{% if order.status == 'delivered' %}success{% elif order.status == 'cancelled' %}danger{% else %}warning{% endif %}"
+          >
+            {{ order.get_status_display }}
+          </span>
+        </td>
+        <td><strong>${{ order.total }}</strong></td>
+        <td>
+          <a
+            href="{% url 'orders:detail' order.order_number %}"
+            class="btn btn-sm btn-primary"
+          >
+            <i class="bi bi-eye"></i> Ver Detalle
+          </a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="alert alert-info text-center">
+  <i class="bi bi-inbox" style="font-size: 3rem"></i>
+  <h4 class="mt-3">No tienes órdenes aún</h4>
+  <p>Realiza tu primera compra para comenzar.</p>
+  <a href="{% url 'products:list' %}" class="btn btn-primary">Ver Productos</a>
+</div>
+{% endif %} {% endblock %}
